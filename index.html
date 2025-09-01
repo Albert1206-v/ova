@@ -197,3 +197,48 @@
       </div>
     </div>
   </section>
+
+
+  <!-- ====== COMMIT 4: CONTACTO / LLAMADA A LA ACCIÓN ====== -->
+  <section id="contacto" class="section">
+    <div class="container cta">
+      <div class="card">
+        <span class="pill">¿Construimos algo juntos?</span>
+        <h2 style="margin:10px 0 6px">Hablemos de tu próximo proyecto</h2>
+        <p style="color:var(--muted);max-width:70ch">Cuéntame tu idea y te responderé con una propuesta breve. Tiempo de respuesta habitual: 24–48h.</p>
+        <div class="field" style="margin-top:16px">
+          <input id="email" type="email" placeholder="lorenin99@.com" />
+          <button class="btn primary" id="btnEnviar">Contactar</button>
+        </div>
+        <small style="display:block;margin-top:8px;color:var(--muted)">También puedes escribirme a <a href=></a>lorenin99@email.com</a></small>
+      </div>
+      <div class="card">
+        <span class="pill">Disponibilidad</span>
+        <p style="color:var(--muted)">Freelance part‑time · Presupuesto desde $ · Zona horaria GMT‑5</p>
+        <ul class="list" style="grid-template-columns:1fr">
+          <li>✅ Visual community</li>
+          <li>✅ C#</li>
+          <li>✅ Visual code</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container"></span> Vargas_Sahir</div>
+  </footer>
+
+  <script>
+    // CTA: abre el mail prellenado
+    const btn = document.getElementById('btnEnviar');
+    btn?.addEventListener('click', () => {
+      const email = (document.getElementById('email') || {}).value || '';
+      const subject = encodeURIComponent('Nueva consulta desde el portafolio');
+      const body = encodeURIComponent(`Hola, soy ${email}. Me gustaría hablar sobre un proyecto.`);
+      window.location.href = `mailto:tu.email@ejemplo.com?subject=${subject}&body=${body}`;
+    });
+    // año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
