@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portafolio – ALBERT</title>
+  <meta name="description" content="Portafolio personal: proyectos, habilidades y contacto." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020; /* fondo principal */
+      --card: #0f172a; /* tarjetas */
+      --muted: #94a3b8; /* texto secundario */
+      --brand: #7c3aed; /* acento */
+      --brand-2: #22d3ee; /* acento 2 */
+      --ring: 0 0 0 8px rgba(124,58,237,.14);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(80vw 80vh at 10% -10%, rgba(34,211,238,.15), transparent 60%),
+                  radial-gradient(60vw 60vh at 100% 10%, rgba(124,58,237,.15), transparent 60%),
+                  var(--bg);
+      color:#e5e7eb;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{
+      position:sticky;top:0;z-index:40;
+      backdrop-filter:saturate(180%) blur(10px);
+      background:linear-gradient(to bottom, rgba(11,16,32,.9), rgba(11,16,32,.5));
+      border-bottom:1px solid rgba(148,163,184,.12)
+    }
+    nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    nav .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.3px}
+    .brand-badge{width:28px;height:28px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));box-shadow:0 10px 30px rgba(124,58,237,.35)}
+    .nav-links{display:flex;gap:22px}
+    .nav-links a{opacity:.85}
+    .nav-links a:hover{opacity:1}
+
+    /* ====== SECCIÓN 1: TÍTULO PRINCIPAL (HERO) ====== */
+    .hero{padding:90px 0 70px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+    .kicker{color:var(--brand-2);font-weight:600;letter-spacing:.4px}
+    h1{
+      font-size:clamp(32px, 5vw, 60px);
+      line-height:1.05;
+      margin:10px 0 12px;
+      font-weight:800;
+    }
+    .subtitle{color:var(--muted);font-size:clamp(16px,2.3vw,18px)}
+    .cta-row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;
+      border:1px solid rgba(148,163,184,.18);background:#0c1226;transition:.2s; font-weight:600
+    }
+    .btn.primary{background:linear-gradient(135deg,var(--brand),#5b21b6);border:none;box-shadow:0 12px 30px rgba(124,58,237,.35)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* ====== SECCIÓN 2: PRESENTACIÓN (ABOUT) ====== */
+    .section{padding:64px 0;border-top:1px solid rgba(148,163,184,.12)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .card{background:var(--card);border:1px solid rgba(148,163,184,.12);border-radius:22px;padding:22px}
+    .pill{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(34,211,238,.12);color:#a5f3fc;border:1px solid rgba(34,211,238,.3);font-size:12px;font-weight:700;letter-spacing:.4px}
+    .list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+    .list li{background:#0c1226;border:1px solid rgba(148,163,184,.12);padding:10px 12px;border-radius:12px}
+
+    /* ====== SECCIÓN 3: IMAGEN + BANNER DEL PORTAFOLIO ====== */
+    .banner{position:relative;border-radius:24px;overflow:hidden;border:1px solid rgba(148,163,184,.12)}
+    .banner .overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0) 0%, rgba(2,6,23,.7) 70%, rgba(2,6,23,1) 100%)}
+    .banner .caption{position:absolute;left:20px;bottom:16px;font-weight:700;letter-spacing:.3px}
+    .grid-portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+    .grid-portfolio img{border-radius:16px;border:1px solid rgba(148,163,184,.12)}
+
+    /* ====== SECCIÓN 4: CONTACTO / CALL TO ACTION ====== */
+    .cta{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center}
+    .cta .card{padding:26px}
+    .field{display:flex;gap:10px}
+    .field input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(148,163,184,.2);background:#0c1226;color:#e5e7eb}
+    .field input:focus{outline:none;box-shadow:var(--ring);border-color:transparent}
+
+    footer{padding:40px 0;color:var(--muted);text-align:center}
+
+    @media (max-width: 920px){
+      .hero-grid,.split,.cta{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="brand"><span class="brand-badge"></span> <span>Sahir.net</span></div>
+        <div class="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#presentacion">Presentación</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+      </nav>
+    </div>
+  </header>
